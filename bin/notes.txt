@@ -1,0 +1,33 @@
+/**
+     * Selects the best pattern (word family) from the given families map using the
+     * following criteria:
+     * 
+     * Choose the family with the largest number of words. If tied, choose the
+     * family that reveals the fewest occurrences of the guessed character. If still
+     * tied, choose the lexicographically smallest pattern.
+     *
+     * @param families a map of patterns to their corresponding word families.
+     * @param guess    the character that was guessed.
+     * @return the best pattern according to the selection criteria.
+     */
+    private String selectBestPattern(Map<String, ArrayList<String>> families, char guess) {
+        String bestPattern = null;
+        for (String pattern : families.keySet()) {
+            if (bestPattern == null) {
+                bestPattern = pattern;
+            } else {
+                int bestCount = families.get(bestPattern).size();
+                int curCount = families.get(pattern).size();
+                if (curCount > bestCount ||
+                        (curCount == bestCount &&
+                                (countOccurrences(pattern, guess) < countOccurrences(bestPattern,
+                                        guess) ||
+                                        (countOccurrences(pattern,
+                                                guess) == countOccurrences(bestPattern, guess) &&
+                                                pattern.compareTo(bestPattern) < 0)))) {
+                    bestPattern = pattern;
+                }
+            }
+        }
+        return bestPattern;
+    }
